@@ -32,6 +32,8 @@ To make sure the release goes smoothly, you should ensure that:
 ```
 
 ## Steps:
+* `git clone git clone git@github.com:Islandora-CLAW/Alpaca.git`
+* `cd Alpaca`
 * `mvn release:clean`
 * `mvn release:prepare -DreleaseVersion=$CURR -DdevelopmentVersion=$NEXT -DautoVersionSubmodules=true -DpushChanges=false`
 * `rm -rf ~/.m2/repository/ca/islandora`
@@ -43,6 +45,8 @@ To make sure the release goes smoothly, you should ensure that:
 * `git push origin HEAD:master`
 
 ## Example:
+* `git clone git clone git@github.com:Islandora-CLAW/Alpaca.git`
+* `cd Alpaca`
 * `mvn release:clean`
 * `mvn release:prepare -DreleaseVersion=0.0.1 -DdevelopmentVersion=0.0.2-SNAPSHOT -DautoVersionSubmodules=true -DpushChanges=false`
 * `rm -rf ~/.m2/repository/ca/islandora`
