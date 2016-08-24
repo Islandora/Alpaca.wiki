@@ -5,7 +5,7 @@ Adapted from: https://wiki.duraspace.org/display/FF/Fedora+Release+Process
 To make sure the release goes smoothly, you should ensure that:
   * You have an account with commit access for Alpaca on GitHub. As a committer, you should already have this level of access.
   * You have an oss.sonatype.org account and have requested to be given permission to publish to the ca.islandora groupId by adding a comment to the [Islandora Sonatype Hosting Ticket](https://issues.sonatype.org/browse/OSSRH-18137)
-  * Your maven settings (~/.m2/settings.xml) includes the following:
+  * Your maven settings (`~/.m2/settings.xml`) includes the following:
 ```xml
 <settings>
   ...
