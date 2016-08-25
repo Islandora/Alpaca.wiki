@@ -5,6 +5,7 @@ Adapted from: https://wiki.duraspace.org/display/FF/Fedora+Release+Process
 To make sure the release goes smoothly, you should ensure that:
   * You have an account with commit access for Alpaca on GitHub. As a committer, you should already have this level of access.
   * You have an oss.sonatype.org account and have requested to be given permission to publish to the ca.islandora groupId by adding a comment to the [Islandora Sonatype Hosting Ticket](https://issues.sonatype.org/browse/OSSRH-18137)
+  * Ensure you have a trusted code signing key; [create](https://wiki.duraspace.org/display/FCREPO/Creating+a+Code+Signing+Key) if you haven't before and add it to the contributor keys list below
   * Your maven settings (`~/.m2/settings.xml`) includes the following:
 ```xml
 <settings>
@@ -63,3 +64,11 @@ To make sure the release goes smoothly, you should ensure that:
 * Navigate to https://oss.sonatype.org/#stagingRepositories
 * Search for 'islandora'
 * Click Close, then Refresh, then Release
+
+## Contributor Keys
+
+| Name         | Organization           | Address               | Code Signing Key Fingerprint | Key Id |
+|--------------|------------------------|-----------------------|---|:-:|
+| Danny Lamb   | Islandora Foundation   | dlamb at islandora.ca |   |   |
+| Jared Whiklo | University of Manitoba | jwhiklo at gmail.com  | 9F45FC2BE09F4D70DA0C7A5CA51C36E8D4F78790 | 0E1080CD |
+| Nick Ruest   | York University        | ruestn at yorku.ca    | 159493E15691C84D615B7D1B417FAF1A0E1080CD | D4F78790 |
