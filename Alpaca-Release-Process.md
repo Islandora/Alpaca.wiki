@@ -35,6 +35,7 @@ To make sure the release goes smoothly, you should ensure that:
 ## Steps:
 * `git clone git clone git@github.com:Islandora-CLAW/Alpaca.git`
 * `cd Alpaca`
+* `git checkout -b release-X.Y.Z` (where X.Y.Z is your version number)
 * `mvn release:clean`
 * `mvn release:prepare -DreleaseVersion=$CURR -DdevelopmentVersion=$NEXT -DautoVersionSubmodules=true -DpushChanges=false`
 * `rm -rf ~/.m2/repository/ca/islandora`
@@ -43,11 +44,13 @@ To make sure the release goes smoothly, you should ensure that:
 * `git push origin --tags`
 * `mvn release:perform -DperformRelease -Dgoals=deploy`
 * `mvn site-deploy -DskipTests`
+* `git checkout release-X.Y.Z`
 * `git push origin HEAD:master`
 
 ## Example:
 * `git clone git clone git@github.com:Islandora-CLAW/Alpaca.git`
 * `cd Alpaca`
+* `git checkout -b release-0.0.1`
 * `mvn release:clean`
 * `mvn release:prepare -DreleaseVersion=0.0.1 -DdevelopmentVersion=0.0.2-SNAPSHOT -DautoVersionSubmodules=true -DpushChanges=false`
 * `rm -rf ~/.m2/repository/ca/islandora`
@@ -56,6 +59,7 @@ To make sure the release goes smoothly, you should ensure that:
 * `git push origin --tags`
 * `mvn release:perform -DperformRelease -Dgoals=deploy`
 * `mvn site-deploy -DskipTests`
+* `git checkout release-0.0.1`
 * `git push origin HEAD:master`
 
 ## Sonatype
