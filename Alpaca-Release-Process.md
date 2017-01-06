@@ -24,6 +24,12 @@ The following assumes you are using ssh (e.g. git@github.com for authentication)
 
 The gradle release task will take care of dropping -SNAPSHOT from the version, uploading artifacts to Maven central for staging, tagging and pushing a release to github, and bumping `master` of the Alpaca repository up by a point release for the next development iteration.
 
+The release process will also generate documentation at `./docs/<new-version>`. This will need to be added to the git repository and pushed to the master branch:
+
+* `git add docs/<new-version>`
+* `git commit -m "Add documentation for <new-version>"`
+* `git push origin`
+
 ## Sonatype
 
 * Login to https://oss.sonatype.org
