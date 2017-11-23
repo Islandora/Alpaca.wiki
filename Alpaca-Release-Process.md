@@ -16,25 +16,52 @@ signing.secretKeyRingFile = /your/home/.gnupg/secring.gpg
 ```
   * Your `git` is configured (locally or globally) to [cache github credentials for https](https://help.github.com/articles/caching-your-github-password-in-git/) or [use ssh](https://help.github.com/articles/generating-an-ssh-key/)
 
+**Note**: As of GPG 2.1 `secring.gpg` [has been removed](https://www.gnupg.org/faq/whats-new-in-2.1.html#nosecring) so you need to export secret keys to create the secret key ring.
+```
+gpg --export-secret-keys -o secring.gpg
+```
+
 ## Steps:
-The following assumes you are using ssh (e.g. git@github.com for authentication).  It will also work for https if you properly cache your github credentials.  The creds must be cached and valid because Gradle will not prompt you for them!
-* `git clone git clone git@github.com:Islandora-CLAW/Alpaca.git`
+The following assumes you are using ssh (e.g. git@github.com for authentication).
+
+It will also work for https if you properly cache your github credentials. The credentials must be cached and valid because Gradle will not prompt you for them!
+
+### Release artifacts to Sonatype and Github
+* `git clone git@github.com:Islandora-CLAW/Alpaca.git`
 * `cd Alpaca`
 * `./gradlew release`
 
+The script will start but then will ask you to confirm the version to release as.
+```
+??> This release version: [0.3.1]  (WAITING FOR INPUT BELOW)
+<-------------> 0% EXECUTING [13s]
+> :release
+> :alpaca-release:confirmReleaseVersion
+```
+You then type in the version (ie. `0.4.0`) or nothing to use the suggested version (`0.3.1` in this example) and hit `ENTER`.
+
 The gradle release task will take care of dropping -SNAPSHOT from the version, uploading artifacts to Maven central for staging, tagging and pushing a release to github, and bumping `master` of the Alpaca repository up by a point release for the next development iteration.
 
+### Documentation.
 The release process will also generate documentation at `./docs/<new-version>`. This will need to be added to the git repository and pushed to the master branch:
 
 * `git add docs/<new-version>`
 * `git commit -m "Add documentation for <new-version>"`
 * `git push origin`
 
-## Sonatype
+### Release from Sonatype
+
+#### Point of no return
+***
+
+⚠️  The following steps, once completed are final.  They cannot be undone, revoked or altered.  Only proceed if you've 
+completed all the above steps and are absolutely certain the release is ready for publication.
+
+***
 
 * Login to https://oss.sonatype.org
-* Navigate to https://oss.sonatype.org/#stagingRepositories
-* Search for 'islandora'
+* Click on **Staging Repositories** on the left hand side under **Build Promotion**
+* On the far left hand side search box enter 'islandora'
 * Locate the artifacts you want to release and click on them
 * Click Close, then Refresh, then Release
 
